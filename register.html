@@ -1,0 +1,91 @@
+<html>
+<head>
+  <title>Sign Up</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: #f7f9fc;
+      font-family: Arial, sans-serif;
+    }
+    form {
+      width: 400px;
+      padding: 30px;
+      border-radius: 10px;
+      background: white;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+    h2 {
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 20px;
+    }
+    input {
+      width: 100%;
+      margin: 10px 0;
+      padding: 10px;
+      box-sizing: border-box;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: #007BFF;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    a {
+      color: #007BFF;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <form id="registerForm">
+    <h2>SIGN UP</h2>
+    <input type="text" placeholder="Full Name" required id="name" />
+    <input type="text" placeholder="Username" required id="username" />
+    <input type="email" placeholder="Email" required id="email" />
+    <input type="password" placeholder="Password" required id="password" />
+    <input type="password" placeholder="Confirm Password" required id="confirmpassword" />
+    <button type="submit">SIGN UP</button>
+    <p>Already have an account? <a href="login.html">Login</a></p>
+  </form>
+
+  <script>
+    document.getElementById("registerForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      var name = document.getElementById("name").value.trim();
+      var username = document.getElementById("username").value.trim();
+      var email = document.getElementById("email").value.trim();
+      var password = document.getElementById("password").value;
+      var confirmpassword = document.getElementById("confirmpassword").value;
+
+      if (password !== confirmpassword) {
+        alert("Passwords do not match");
+        return;
+      }
+
+      const user = { name, username, email, password };
+      localStorage.setItem(username, JSON.stringify(user));
+
+      alert("Sign Up Successful! Please Login.");
+      window.location.href = "login.html";
+    });
+  </script>
+</body>
+</html>
